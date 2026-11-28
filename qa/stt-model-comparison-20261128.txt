@@ -1,0 +1,33 @@
+Synthetic STT model comparison, 2026-11-28 18:45 MSK.
+Source: Silero TTS (kseniya, 24 kHz) downsampled to 8 kHz (average of 3 samples),
+no added noise, no microphone, no live call. Both models on the same RTX 2060,
+int8_float16, language=ru, beam_size=5, vad_filter=False.
+
+Purpose: check whether large-v3-turbo fixes the negation loss seen on the live
+call at 18:28 with small. This is not evidence of live recognition quality.
+
+SRC : Роутер не работает, интернет пропал на всех устройствах.
+small: Брось мне работать! Интернет-рапа у нас фиксируй то!
+turbo: Роутер не работает, интернет пропал на всех устройствах.
+
+SRC : Не работает интернет на ноутбуке, вай-фай включён.
+small: Работает интернет на ноутбуке Wi-Fi включён.
+turbo: Не работает интернет на ноутбуке, Wi-Fi включен.
+
+SRC : Помогло, спасибо, интернет появился.
+small: Помогу вас, спасибо! Интернет появился!
+turbo: Помогу, спасибо, интернет появился.
+
+SRC : Нет, не помогло, всё ещё не работает.
+small: Нет, не помогу, все еще не обутает!
+turbo: Нет, не помогло, всё ещё не работает.
+
+SRC : Проверил, индикатор питания горит.
+small: Под видео, индикатор Титания Горит.
+turbo: Проверю, индикатор питания горит.
+
+Notes:
+- turbo restores every negation; small lost "не" in 2 of 5 phrases.
+- turbo still renders "Помогло" as "Помогу" in the gratitude phrase; the live
+  resolved test should use "Да, помогло" and the result must be checked, not assumed.
+- "Проверил" becomes "Проверю": tense is still imperfect.

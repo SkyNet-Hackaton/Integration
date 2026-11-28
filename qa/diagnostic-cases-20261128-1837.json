@@ -1,0 +1,230 @@
+{
+  "mode": "synthetic_text_http_real_ai",
+  "live_sip": false,
+  "url": "http://127.0.0.1:8100",
+  "health": {
+    "status": "ok",
+    "ai_adapter": "HTTPAI",
+    "thresholds": {
+      "high": 0.9,
+      "low": 0.6
+    },
+    "data": "synthetic_demo"
+  },
+  "passed": 3,
+  "total": 3,
+  "disclaimer": "Synthetic text events against an isolated Core with the real AI guide endpoint; not a live SIP call and not evidence of STT/TTS quality. Guides are educational and synthetic, not SkyNet policy.",
+  "cases": [
+    {
+      "id": "A",
+      "title": "Одно устройство: шаг помог, карточка не нужна",
+      "test_type": "synthetic_text_http",
+      "live_sip": false,
+      "call_id": "qa-diag-a-2187447fcb08",
+      "trace": [
+        {
+          "call_id": "qa-diag-a-2187447fcb08",
+          "state": "identify_intent",
+          "text": "Здравствуйте! Вы позвонили в SkyNet. Чем могу помочь?",
+          "action": "listen",
+          "request_ids": [],
+          "_ms": 2.9,
+          "_input": "call.started"
+        },
+        {
+          "call_id": "qa-diag-a-2187447fcb08",
+          "state": "troubleshoot",
+          "text": "Проверим само устройство и подключение к вай-фаю. Шаг 1 из 3. Выключите и снова включите вай-фай на этом устройстве. Получилось?",
+          "action": "listen",
+          "request_ids": [],
+          "_ms": 376.2,
+          "_input": "Не работает интернет на ноутбуке, вай-фай включён"
+        },
+        {
+          "call_id": "qa-diag-a-2187447fcb08",
+          "state": "troubleshoot",
+          "text": "Конечно, я подожду. Скажите, когда получится.",
+          "action": "listen",
+          "request_ids": [],
+          "_ms": 1.7,
+          "_input": "Секунду, проверяю"
+        },
+        {
+          "call_id": "qa-diag-a-2187447fcb08",
+          "state": "ended",
+          "text": "Отлично, связь восстановилась. Обращение в поддержку не требуется. Спасибо, что позвонили.",
+          "action": "end",
+          "request_ids": [],
+          "_ms": 1.9,
+          "_input": "Помогло, спасибо"
+        }
+      ],
+      "guide_id": "guide_internet_one_device",
+      "outcome": "resolved",
+      "answers": [
+        "yes"
+      ],
+      "card_id": null,
+      "cards_created": 0,
+      "disclaimer": "synthetic text, not a live call",
+      "pass": true,
+      "turn_ms": [
+        2.9,
+        376.2,
+        1.7,
+        1.9
+      ],
+      "total_ms": 390.3
+    },
+    {
+      "id": "B",
+      "title": "Все устройства: 3 шага не помогли, эскалация с diagnostics",
+      "test_type": "synthetic_text_http",
+      "live_sip": false,
+      "call_id": "qa-diag-b-c42b521e5308",
+      "trace": [
+        {
+          "call_id": "qa-diag-b-c42b521e5308",
+          "state": "identify_intent",
+          "text": "Здравствуйте! Вы позвонили в SkyNet. Чем могу помочь?",
+          "action": "listen",
+          "request_ids": [],
+          "_ms": 2.0,
+          "_input": "call.started"
+        },
+        {
+          "call_id": "qa-diag-b-c42b521e5308",
+          "state": "troubleshoot",
+          "text": "Проверим роутер и кабель провайдера. Шаг 1 из 3. Проверьте, что роутер включён и индикатор питания горит. Получилось?",
+          "action": "listen",
+          "request_ids": [],
+          "_ms": 298.9,
+          "_input": "Нет интернета на всех устройствах, роутер не работает"
+        },
+        {
+          "call_id": "qa-diag-b-c42b521e5308",
+          "state": "troubleshoot",
+          "text": "Шаг 2 из 3. Отключите роутер от питания на тридцать секунд и включите снова. Получилось?",
+          "action": "listen",
+          "request_ids": [],
+          "_ms": 2.1,
+          "_input": "Не помогло"
+        },
+        {
+          "call_id": "qa-diag-b-c42b521e5308",
+          "state": "troubleshoot",
+          "text": "Шаг 3 из 3. Проверьте, плотно ли вставлен кабель провайдера в роутер. Получилось?",
+          "action": "listen",
+          "request_ids": [],
+          "_ms": 1.6,
+          "_input": "Не помогло"
+        },
+        {
+          "call_id": "qa-diag-b-c42b521e5308",
+          "state": "confirm",
+          "text": "Правильно понимаю: нет доступа в интернет; на устройствах — все устройства? Удалённая диагностика не помогла. Передать это обращение специалисту?",
+          "action": "listen",
+          "request_ids": [],
+          "confirmation_id": "903814f3-aae3-4ad9-9cfb-7ed6427ff033",
+          "_ms": 1.9,
+          "_input": "Не помогло"
+        },
+        {
+          "call_id": "qa-diag-b-c42b521e5308",
+          "state": "handoff_ready",
+          "text": "Обращение сохранено для технической поддержки. Карточка готова к передаче специалисту.",
+          "action": "handoff_ready",
+          "request_ids": [
+            "116875bf-9310-4f7f-b25b-164321da2166"
+          ],
+          "department": "support",
+          "request_id": "116875bf-9310-4f7f-b25b-164321da2166",
+          "_ms": 1.9,
+          "_input": "Да"
+        }
+      ],
+      "guide_id": "guide_internet_all_devices",
+      "outcome": "unresolved",
+      "answers": [
+        "no",
+        "no",
+        "no"
+      ],
+      "card_id": "116875bf-9310-4f7f-b25b-164321da2166",
+      "cards_created": 1,
+      "disclaimer": "synthetic text, not a live call",
+      "pass": true,
+      "turn_ms": [
+        2.0,
+        298.9,
+        2.1,
+        1.6,
+        1.9,
+        1.9
+      ],
+      "total_ms": 313.2
+    },
+    {
+      "id": "C",
+      "title": "Медленный вай-фай: второй шаг помог, карточка не нужна",
+      "test_type": "synthetic_text_http",
+      "live_sip": false,
+      "call_id": "qa-diag-c-bc22c9b2f878",
+      "trace": [
+        {
+          "call_id": "qa-diag-c-bc22c9b2f878",
+          "state": "identify_intent",
+          "text": "Здравствуйте! Вы позвонили в SkyNet. Чем могу помочь?",
+          "action": "listen",
+          "request_ids": [],
+          "_ms": 1.8,
+          "_input": "call.started"
+        },
+        {
+          "call_id": "qa-diag-c-bc22c9b2f878",
+          "state": "troubleshoot",
+          "text": "Проверим простые причины медленной скорости. Шаг 1 из 3. Подойдите ближе к роутеру и уберите препятствия между ним и устройством. Получилось?",
+          "action": "listen",
+          "request_ids": [],
+          "_ms": 293.9,
+          "_input": "Интернет работает, но очень медленно грузит видео на телефоне"
+        },
+        {
+          "call_id": "qa-diag-c-bc22c9b2f878",
+          "state": "troubleshoot",
+          "text": "Шаг 2 из 3. Проверьте, не скачивает ли что-то тяжёлое другое устройство. Получилось?",
+          "action": "listen",
+          "request_ids": [],
+          "_ms": 2.0,
+          "_input": "Не помогло"
+        },
+        {
+          "call_id": "qa-diag-c-bc22c9b2f878",
+          "state": "ended",
+          "text": "Отлично, связь восстановилась. Обращение в поддержку не требуется. Спасибо, что позвонили.",
+          "action": "end",
+          "request_ids": [],
+          "_ms": 2.4,
+          "_input": "Теперь работает"
+        }
+      ],
+      "guide_id": "guide_slow_wifi",
+      "outcome": "resolved",
+      "answers": [
+        "no",
+        "yes"
+      ],
+      "card_id": null,
+      "cards_created": 0,
+      "disclaimer": "synthetic text, not a live call",
+      "pass": true,
+      "turn_ms": [
+        1.8,
+        293.9,
+        2.0,
+        2.4
+      ],
+      "total_ms": 305.6
+    }
+  ]
+}

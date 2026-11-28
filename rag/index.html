@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>SkyNet AI — база знаний и поиск</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-name">SkyNet telecom</span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <div class="brand-text">
+        <div class="wordmark">AI-ассистент</div>
+        <div class="sub">Поиск по локальной базе знаний</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="clock" id="clock">--:--:--</div>
+      <button class="ghost" id="refresh" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Обновить</span>
+      </button>
+    </div>
+  </header>
+</div>
+
+<main>
+  <div class="page-meta">
+    <span>SkyNet AI · база знаний</span>
+    <span>только на этом компьютере · 127.0.0.1</span>
+  </div>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot"></span> ЖИВЫЕ ДАННЫЕ · БЕЗ ИНТЕРНЕТА</div>
+      <h1>Не «магия», а <em>14 документов</em><br>и таблица <em>14 × 2 812</em>.</h1>
+      <p>AI-сервис держит в памяти файл <code>data/knowledge.json</code> — это 14 документов: инструкции, примеры обращений и ответы на частые вопросы. При запуске он строит простую таблицу сравнения: 14 документов × 2 812 фрагментов слов. На вопрос он выбирает 4 самых близких документа, а Core — ядро диалога — может произнести только 3 разрешённых сценария.</p>
+    </div>
+    <div class="hero-card">
+      <div class="stamp-head"><span>Отпечаток файла</span><b id="hashMatch" class="check pending">сверка…</b></div>
+      <code class="hash" id="heroHash">—</code>
+      <p class="stamp-note">SHA-256 — это «отпечаток» файла. Если он совпадает с файлом на диске, база знаний не подменена.</p>
+      <div class="stamp-foot">
+        <span><i class="mini-dot"></i> файл в AI-сервисе</span>
+        <span id="stampFile">data/knowledge.json</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis">
+    <article class="kpi skeleton"></article>
+    <article class="kpi skeleton"></article>
+    <article class="kpi skeleton"></article>
+    <article class="kpi skeleton"></article>
+  </section>
+
+  <section class="layout main-layout">
+    <section class="panel search-panel">
+      <div class="panel-head">
+        <div>
+          <div class="kicker">01 · поиск</div>
+          <h2>Поиск по базе знаний</h2>
+        </div>
+        <div class="latency" id="latency"><b>—</b><span>мс</span></div>
+      </div>
+      <form id="searchForm" autocomplete="off">
+        <label class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="query" name="query" maxlength="500" placeholder="Напишите вопрос клиента своими словами…" aria-label="Вопрос к базе знаний">
+        </label>
+        <button class="primary" type="submit">Найти</button>
+      </form>
+      <div class="chips" id="chips">
+        <button type="button" data-q="нет интернета на телефоне">нет интернета на телефоне</button>
+        <button type="button" data-q="медленно грузит видео, вай-фай слабый">медленно грузит видео</button>
+        <button type="button" data-q="после оплаты не прошёл платёж">не прошёл платёж</button>
+        <button type="button" data-q="какие способы оплаты">какие способы оплаты</button>
+      </div>
+      <div class="results" id="results">
+        <div class="empty">Введите вопрос — покажем 4 самые подходящие документа.</div>
+      </div>
+      <div class="probes">
+        <div class="probes-head"><span>Проверочные вопросы · сейчас</span><small>один поиск — разные результаты</small></div>
+        <div id="probesBody" class="probes-body">
+          <div class="probes-loading">Проверяем три контрольных вопроса…</div>
+        </div>
+      </div>
+      <div class="proof-strip">
+        <div><span class="tick">✓</span><b>Только на этом компьютере</b><small>запрос не уходит в интернет</small></div>
+        <div><span class="tick">✓</span><b>Результат зависит от вопроса</b><small>другой вопрос — другие совпадения</small></div>
+        <div><span class="tick">✓</span><b>Честное «не знаю»</b><small>нет подходящей темы — нет инструкции</small></div>
+      </div>
+      <div class="search-foot">
+        <span>Число справа — похожесть вопроса на документ: от 0 до 1. Ниже 0.08 не считаем совпадением.</span>
+        <span id="searchAt">—</span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel guide-panel">
+        <div class="panel-head">
+          <div>
+            <div class="kicker">02 · выбор</div>
+            <h2>Какую инструкцию выбрал AI</h2>
+          </div>
+          <span class="tag synthetic" id="guideTag">демо</span>
+        </div>
+        <div id="guideBody" class="guide-body">
+          <div class="empty">Здесь появится инструкция, которую выбрал AI.</div>
+        </div>
+      </section>
+
+      <section class="panel integrity-panel">
+        <div class="panel-head">
+          <div>
+            <div class="kicker">03 · проверка</div>
+            <h2>Проверка файла</h2>
+          </div>
+        </div>
+        <div id="integrityBody" class="integrity-body">
+          <div class="empty">Считаем контрольную сумму…</div>
+        </div>
+      </section>
+    </aside>
+  </section>
+
+  <section class="layout lower-layout">
+    <section class="panel pipeline-panel">
+      <div class="panel-head">
+        <div>
+          <div class="kicker">04 · как это работает</div>
+          <h2>Как получается ответ</h2>
+        </div>
+        <span class="note">каждый шаг можно проверить</span>
+      </div>
+      <ol class="pipeline" id="pipeline">
+        <li><span class="num">1</span><div><b>База знаний</b><small>14 документов</small></div></li>
+        <li><span class="num">2</span><div><b>Сравнение слов</b><small>14 × 2 812</small></div></li>
+        <li><span class="num">3</span><div><b>4 лучших</b><small>по похожести</small></div></li>
+        <li><span class="num">4</span><div><b>Выбор инструкции</b><small>AI выбирает одну</small></div></li>
+        <li><span class="num">5</span><div><b>Проверка сценария</b><small>только 3 разрешённых</small></div></li>
+        <li><span class="num">6</span><div><b>Запись в CRM</b><small>карточки</small></div></li>
+      </ol>
+      <div class="allowlist">
+        <div class="allowlist-head">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.8"/></svg>
+          Разрешённые сценарии — только их Core может произнести
+        </div>
+        <div class="allowlist-ids">
+          <code>guide_internet_one_device</code>
+          <code>guide_internet_all_devices</code>
+          <code>guide_slow_wifi</code>
+        </div>
+        <p>AI не читает документ вслух целиком. Он передаёт Core один ID из списка, а Core произносит максимум 3 шага. Если ID не из списка — обычный разговор.</p>
+      </div>
+    </section>
+
+    <section class="panel cards-panel">
+      <div class="panel-head">
+        <div>
+          <div class="kicker">05 · след в CRM</div>
+          <h2>Что осталось в карточках CRM</h2>
+        </div>
+        <span class="count" id="cardCount">—</span>
+      </div>
+      <div id="cardBody" class="cards-body">
+        <div class="empty">Загружаем карточки…</div>
+      </div>
+    </section>
+  </section>
+
+  <section class="panel corpus-panel">
+    <div class="panel-head">
+      <div>
+        <div class="kicker">06 · база знаний</div>
+        <h2>Все документы</h2>
+      </div>
+      <div class="filters" id="filters">
+        <button type="button" class="on" data-filter="all">Все <b>14</b></button>
+        <button type="button" data-filter="guide">Инструкции <b>3</b></button>
+        <button type="button" data-filter="approved">Проверенные <b>2</b></button>
+        <button type="button" data-filter="synthetic">Демо <b>3</b></button>
+      </div>
+    </div>
+    <div class="table" id="table">
+      <div class="thead">
+        <span>ID</span><span>Документ</span><span>Тема</span><span>Тип</span><span>Пометки</span><span></span>
+      </div>
+      <div id="tableBody" class="tbody"></div>
+    </div>
+    <div class="table-foot">
+      <span>Нажмите на строку, чтобы прочитать документ и слова для поиска.</span>
+      <span id="tableCount">14 документов</span>
+    </div>
+  </section>
+</main>
+
+<footer class="page-foot">
+  <span><i class="mini-dot"></i> Как это работает: AI сравнивает вопрос с 14 локальными документами по словам (TF-IDF). Внешней векторной базы нет — все данные остаются на этом компьютере.</span>
+  <span id="stamp">—</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

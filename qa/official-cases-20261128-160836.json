@@ -1,0 +1,235 @@
+{
+  "mode": "synthetic_text_http_real_ai",
+  "live_sip": false,
+  "url": "http://127.0.0.1:8100",
+  "health": {
+    "status": "ok",
+    "ai_adapter": "HTTPAI",
+    "thresholds": {
+      "high": 0.9,
+      "low": 0.6
+    },
+    "data": "synthetic_demo"
+  },
+  "passed": 2,
+  "total": 2,
+  "disclaimer": "Synthetic text events against an isolated Core; not a live SIP call and not evidence of STT/TTS quality.",
+  "cases": [
+    {
+      "id": "A",
+      "title": "Деньги дошли (официальный)",
+      "test_type": "synthetic_text_http",
+      "live_sip": false,
+      "call_id": "qa-official-a-478b0c85048b",
+      "trace": [
+        {
+          "call_id": "qa-official-a-478b0c85048b",
+          "state": "identify_intent",
+          "text": "Здравствуйте! Вы позвонили в SkyNet. Чем могу помочь?",
+          "action": "listen",
+          "request_ids": [],
+          "_ms": 8.4,
+          "_input": "call.started"
+        },
+        {
+          "call_id": "qa-official-a-478b0c85048b",
+          "state": "collect",
+          "text": "Платёж уже отображается в личном кабинете?",
+          "action": "listen",
+          "request_ids": [],
+          "_ms": 395.3,
+          "_input": "Перед созвоном пропал интернет. Я оплатила интернет, хочу узнать, прошла ли оплата"
+        },
+        {
+          "call_id": "qa-official-a-478b0c85048b",
+          "state": "confirm",
+          "text": "Правильно понимаю: нет доступа в интернет; на устройствах — телефон, ноутбук; по вашим словам, платёж зачислен? Передать это обращение специалисту?",
+          "action": "listen",
+          "request_ids": [],
+          "confirmation_id": "002f6e05-a09e-4ae8-9f61-bba1a067ef36",
+          "_ms": 398.3,
+          "_input": "Ага, деньги на месте, вижу платёж в личном кабинете. Но ни телефон, ни ноутбук не грузят"
+        },
+        {
+          "call_id": "qa-official-a-478b0c85048b",
+          "state": "handoff_ready",
+          "text": "Обращение сохранено для технической поддержки. Карточка готова к передаче специалисту.",
+          "action": "handoff_ready",
+          "request_ids": [
+            "61f368fe-f575-43f9-9b72-dbd48023a442"
+          ],
+          "department": "support",
+          "request_id": "61f368fe-f575-43f9-9b72-dbd48023a442",
+          "_ms": 18.2,
+          "_input": "Да, всё верно"
+        },
+        {
+          "call_id": "qa-official-a-478b0c85048b",
+          "state": "handoff_connected",
+          "text": "",
+          "action": "listen",
+          "request_ids": [
+            "61f368fe-f575-43f9-9b72-dbd48023a442"
+          ],
+          "_ms": 17.1,
+          "_input": "handoff.connected"
+        }
+      ],
+      "card_id": "61f368fe-f575-43f9-9b72-dbd48023a442",
+      "department": "support",
+      "status": "waiting_employee",
+      "confirmation": "confirmed",
+      "summary": "техническая проблема — проблема: нет доступа в интернет; устройства: телефон, ноутбук",
+      "employee_status": "in_progress",
+      "decisions": [
+        {
+          "mode": "jev",
+          "confidence": 0.92,
+          "action_confidence": 0.92,
+          "proposal": "collect"
+        },
+        {
+          "mode": "jev",
+          "confidence": 0.92,
+          "action_confidence": 0.92,
+          "proposal": "collect"
+        }
+      ],
+      "turn_ms": [
+        8.4,
+        395.3,
+        398.3,
+        18.2,
+        17.1
+      ],
+      "total_ms": 965.4,
+      "pass": true
+    },
+    {
+      "id": "B",
+      "title": "Две квартиры, один звонок (официальный)",
+      "test_type": "synthetic_text_http",
+      "live_sip": false,
+      "call_id": "qa-official-b-987a2a544e8b",
+      "trace": [
+        {
+          "call_id": "qa-official-b-987a2a544e8b",
+          "state": "identify_intent",
+          "text": "Здравствуйте! Вы позвонили в SkyNet. Чем могу помочь?",
+          "action": "listen",
+          "request_ids": [],
+          "_ms": 14.4,
+          "_input": "call.started"
+        },
+        {
+          "call_id": "qa-official-b-987a2a544e8b",
+          "state": "choose_priority",
+          "text": "У вас несколько вопросов: техническая проблема, подключение. С какого начнём?",
+          "action": "listen",
+          "request_ids": [],
+          "_ms": 395.1,
+          "_input": "Маме хочу провести интернет. А у меня дома он со вчерашнего дня пропадает"
+        },
+        {
+          "call_id": "qa-official-b-987a2a544e8b",
+          "state": "collect",
+          "text": "На каких устройствах наблюдается проблема?",
+          "action": "listen",
+          "request_ids": [],
+          "_ms": 491.2,
+          "_input": "С моего, у меня через час встреча"
+        },
+        {
+          "call_id": "qa-official-b-987a2a544e8b",
+          "state": "confirm",
+          "text": "Правильно понимаю: нестабильное соединение; началось — со вчерашнего дня; цель — восстановить связь перед встречей через час; срочность — через час; на устройствах — телефон, ноутбук? Передать это обращение специалисту?",
+          "action": "listen",
+          "request_ids": [],
+          "confirmation_id": "106305a5-6801-4ef3-9127-6eebe726814c",
+          "_ms": 406.2,
+          "_input": "На телефоне и ноутбуке"
+        },
+        {
+          "call_id": "qa-official-b-987a2a544e8b",
+          "state": "after_handoff",
+          "text": "Обращение сохранено для технической поддержки. Остались вопросы: подключение. Обсудим их сейчас или передать вас специалисту?",
+          "action": "listen",
+          "request_ids": [
+            "ce20a991-4919-4c07-a168-8bdefbc8bae3"
+          ],
+          "department": "support",
+          "request_id": "ce20a991-4919-4c07-a168-8bdefbc8bae3",
+          "_ms": 16.8,
+          "_input": "Да"
+        },
+        {
+          "call_id": "qa-official-b-987a2a544e8b",
+          "state": "handoff_ready",
+          "text": "Карточка готова к передаче специалисту.",
+          "action": "handoff_ready",
+          "request_ids": [
+            "ce20a991-4919-4c07-a168-8bdefbc8bae3"
+          ],
+          "department": "support",
+          "request_id": "ce20a991-4919-4c07-a168-8bdefbc8bae3",
+          "_ms": 16.9,
+          "_input": "Нет, спасибо"
+        },
+        {
+          "call_id": "qa-official-b-987a2a544e8b",
+          "state": "handoff_connected",
+          "text": "",
+          "action": "listen",
+          "request_ids": [
+            "ce20a991-4919-4c07-a168-8bdefbc8bae3"
+          ],
+          "_ms": 16.7,
+          "_input": "handoff.connected"
+        }
+      ],
+      "card_id": "ce20a991-4919-4c07-a168-8bdefbc8bae3",
+      "department": "support",
+      "status": "waiting_employee",
+      "confirmation": "confirmed",
+      "summary": "техническая проблема — проблема: нестабильное соединение; когда началось: со вчерашнего дня; цель: восстановить связь перед встречей через час; urgency: через час; устройства: телефон, ноутбук",
+      "drafts": [
+        {
+          "category": "connection",
+          "confirmation_status": "unconfirmed"
+        }
+      ],
+      "employee_status": "in_progress",
+      "decisions": [
+        {
+          "mode": "jev",
+          "confidence": 0.92,
+          "action_confidence": 0.92,
+          "proposal": "collect"
+        },
+        {
+          "mode": "jev",
+          "confidence": 0.92,
+          "action_confidence": 0.92,
+          "proposal": "collect"
+        },
+        {
+          "mode": "jev",
+          "confidence": 0.94,
+          "action_confidence": 0.99,
+          "proposal": "collect"
+        }
+      ],
+      "turn_ms": [
+        14.4,
+        395.1,
+        491.2,
+        406.2,
+        16.8,
+        16.9,
+        16.7
+      ],
+      "total_ms": 1505.1,
+      "pass": true
+    }
+  ]
+}
