@@ -22,8 +22,8 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parent
 AI_URL = os.getenv('SKYNET_AI_URL', 'http://127.0.0.1:8001')
 CRM_URL = os.getenv('SKYNET_CRM_URL', 'http://127.0.0.1:8080')
-CORPUS = Path(os.getenv('SKYNET_CORPUS', '/home/kate/skynet-ai-v01/data/knowledge.json'))
-ENV_FILE = Path('/home/kate/skynet-ai-v01/.env')
+CORPUS = Path(os.getenv('SKYNET_CORPUS', 'data/knowledge.json'))
+ENV_FILE = Path(os.getenv('SKYNET_AI_ENV', '.env'))
 MAX_BODY = 4096
 
 STATIC = {'/', '/index.html', '/style.css', '/app.js'}
