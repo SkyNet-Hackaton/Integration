@@ -68,7 +68,9 @@ python3 phone_call.py &
 
 ## Требования
 
-- Linux, Docker Engine и Compose v2, `curl`, `python3`, `ss` (iproute2), `git`.
+- Linux; для быстрого старта без Docker: Python 3.12+ и пакет `python3-venv`
+  (Debian/Ubuntu: `sudo apt install python3-venv`), `git`.
+- Для SIP-профиля: Docker Engine и Compose v2, `curl`, `ss` (iproute2).
 - Уже собранные образы Core/AI/Voice/PBX и существующие named volumes:
   `skynet-ai-v01_integration-core-data`, `skynet-voice-linux_voice-models`.
 - Файлы окружения существуют и **не коммитятся**:
