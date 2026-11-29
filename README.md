@@ -48,7 +48,7 @@ cp .env.example .env   # вставьте свой ключ: это единст
 # 1. AI
 cd AI && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 set -a; . ../.env; set +a
-.venv/bin/python -m uvicorn service:app --host 127.0.0.1 --port 8001 &
+.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8001 &
 
 # 2. Core
 cd ../Core-Module && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
