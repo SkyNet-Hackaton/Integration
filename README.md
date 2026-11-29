@@ -32,6 +32,40 @@ loopback. Реальная инфраструктура SkyNet, биллинг, 
 `~/skynet-crm-integration/README.md`. Здесь — только сборка и эксплуатация
 интегрированной системы.
 
+## Быстрый старт без Docker (браузерный голосовой канал, ~10 минут)
+
+Путь, проверенный на чистых клонах: Core + AI + CRM + страница /call
+(браузерный STT + TTS через OpenRouter). Asterisk/PBX не нужен.
+
+```bash
+git clone https://github.com/SkyNet-Hackaton/Core-Module.git
+git clone https://github.com/SkyNet-Hackaton/AI.git
+git clone https://github.com/SkyNet-Hackaton/CRM.git
+git clone https://github.com/SkyNet-Hackaton/Integration.git
+
+cp .env.example .env   # вставьте свой ключ: это единственный секрет
+
+# 1. AI
+cd AI && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+set -a; . ../.env; set +a
+.venv/bin/python -m uvicorn service:app --host 127.0.0.1 --port 8001 &
+
+# 2. Core
+cd ../Core-Module && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+AI_URL=http://127.0.0.1:8001/v1/analyze AI_HEALTH_URL=http://127.0.0.1:8001/health \
+  .venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000 &
+
+# 3. CRM + голосовая страница (phone_call.py работает рядом с serve_crm.py)
+cd ../CRM && cp ../Integration/phone_call.py .
+set -a; . ../.env; set +a
+python3 phone_call.py &
+```
+
+Открыть: разговор — <http://127.0.0.1:8080/call>, CRM оператора —
+<http://127.0.0.1:8080/>, руководитель — <http://127.0.0.1:8080/manager.html>.
+Микрофон и браузер со Speech API (Chrome/Edge). Без ключа TTS молчит,
+диалог остаётся текстовым (Core/AI работают локально).
+
 ## Требования
 
 - Linux, Docker Engine и Compose v2, `curl`, `python3`, `ss` (iproute2), `git`.
