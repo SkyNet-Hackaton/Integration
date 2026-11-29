@@ -43,7 +43,7 @@ git clone https://github.com/SkyNet-Hackaton/AI.git
 git clone https://github.com/SkyNet-Hackaton/CRM.git
 git clone https://github.com/SkyNet-Hackaton/Integration.git
 
-cp .env.example .env   # вставьте свой ключ: это единственный секрет
+cp Integration/.env.example .env   # вставьте свой ключ: это единственный секрет
 
 # 1. AI
 cd AI && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
