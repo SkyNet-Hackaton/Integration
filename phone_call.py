@@ -61,9 +61,19 @@ function stopAudio(){
  el('audioStatus').hidden=true;
 }
 function closeMic(){if(rec){const old=rec;rec=null;old.onresult=null;old.abort();}}
-async function say(id){
+async function say(id,text){
  stopAudio();
  const stamp=voiceTurn, status=el('audioStatus');
+ if(text && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window){
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='ru-RU';
+  utterance.rate=1.02;
+  utterance.pitch=1;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utterance);
+  status.hidden=true;
+  return;
+ }
  status.hidden=false;
  if(!id){status.textContent='Озвучка недоступна. Ответ есть на экране.';return;}
  status.textContent='Готовлю озвучку…';
@@ -102,7 +112,7 @@ async function sendPending(){
   if(!r.ok)throw new Error('HTTP '+r.status);
   const d=await r.json();pending=null;
   if(payload.text)line('Вы',payload.text);
-  if(d.text){line('Ассистент',d.text);void say(d.audio_id);}
+  if(d.text){line('Ассистент',d.text);void say(d.audio_id,d.text);}
   el('status').textContent=d.request_ids?.length?'Карточка '+d.request_ids.join(', '):recognition?'Нажмите «Говорить» для следующей реплики.':'Продиктуйте реплику микрофону клавиатуры и нажмите «Отправить».';
   if(payload.type==='call.ended'||d.action==='end')call=null;
  }catch{
